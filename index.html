@@ -584,7 +584,7 @@
   <div class="logo">
     <div class="logo-icon"><i class="fas fa-radio"></i></div>
     <div class="logo-text">
-      <strong>Rádio Palavra Inspirando Vida - WEB</strong>
+      <strong>Rádio Palavra Inspirando Vida WEB</strong>
       <span>Web · 24h no ar</span>
     </div>
   </div>
@@ -596,6 +596,73 @@
     <button class="admin-link" onclick="abrirAdmin()"><i class="fas fa-lock" style="margin-right:5px;font-size:10px;"></i>Admin</button>
   </div>
 </header>
+
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TV WEB</title>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<style>
+body{
+    margin:20px;
+    padding:0;
+    background:#f5f5f5;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+video{
+    display:block;
+    width:100%;
+    max-width:1000px;
+    margin:20px auto;
+    background:#000;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<video id="video" controls autoplay muted playsinline></video>
+
+<script>
+
+const video = document.getElementById("video");
+
+const stream = "https://desktop-3gfhnv1.tailaf8d90.ts.net/gospel/";
+
+if (Hls.isSupported()) {
+
+    const hls = new Hls({
+        liveDurationInfinity: true
+    });
+
+    hls.loadSource(stream);
+    hls.attachMedia(video);
+
+    hls.on(Hls.Events.MANIFEST_PARSED, function () {
+        video.play();
+    });
+
+} else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+
+    video.src = stream;
+
+    video.addEventListener("loadedmetadata", function () {
+        video.play();
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+
 Sempre que falhar o sinal, movimente a tela para atualizar e depois clic no play.
 <!-- MAIN -->
 <div class="main">
