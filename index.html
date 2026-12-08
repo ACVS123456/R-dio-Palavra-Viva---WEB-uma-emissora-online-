@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rádio Palavra Inspirando Vida - WEB</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -575,6 +576,32 @@
     .hero-stats { gap: 16px; }
     #vol { width: 60px; }
   }
+
+  /* ── PLAYER DE VÍDEO AO VIVO ── */
+  .tv-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    margin: 0 0 22px;
+    box-shadow: 0 12px 34px rgba(0,0,0,.22);
+  }
+  .tv-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+  .tv-heading h2 { font-size:16px; margin:0; }
+  .tv-live { color:var(--green); font-size:11px; font-weight:700; letter-spacing:1px; }
+  .tv-screen { position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; }
+  .tv-screen video { display:block; width:100%; height:100%; object-fit:contain; background:#000; }
+  .tv-big-play {
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:68px; height:68px; border:0; border-radius:50%; cursor:pointer;
+    color:#06130a; background:var(--green); font-size:24px;
+    box-shadow:0 6px 28px rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center;
+  }
+  .tv-big-play:hover { background:#22d160; transform:translate(-50%,-50%) scale(1.06); }
+  .tv-screen.is-playing .tv-big-play { display:none; }
+  .tv-status { color:var(--muted); font-size:12px; margin:10px 2px 0; }
+  @media(max-width:600px) { .tv-card { padding:12px; } .tv-big-play { width:58px; height:58px; } }
+
 </style>
 </head>
 <body>
@@ -597,11 +624,23 @@
   </div>
 </header>
 
-https://desktop-3gfhnv1.tailaf8d90.ts.net/gospel/
-
-Sempre que falhar o sinal, movimente a tela para atualizar e depois clic no play.
+<!-- PLAYER DE VÍDEO AO VIVO -->
 <!-- MAIN -->
 <div class="main">
+  <section class="tv-card" aria-label="TV Gospel ao vivo">
+    <div class="tv-heading">
+      <h2><i class="fas fa-tv" style="color:var(--green);margin-right:8px;"></i>TV Gospel ao Vivo</h2>
+      <span class="tv-live"><i class="fas fa-circle" style="font-size:7px;"></i> AO VIVO</span>
+    </div>
+    <div class="tv-screen" id="tvScreen">
+      <video id="gospelVideo" controls playsinline preload="none"></video>
+      <button class="tv-big-play" id="gospelPlay" type="button" aria-label="Assistir à transmissão ao vivo">
+        <i class="fas fa-play"></i>
+      </button>
+    </div>
+    <p class="tv-status" id="gospelStatus" role="status">Clique no botão verde para assistir à transmissão ao vivo.</p>
+  </section>
+
 
   <!-- HERO -->
   <section class="hero">
@@ -961,6 +1000,52 @@ document.addEventListener("visibilitychange", () => {
     }
 });
  </script>
+
+<script>
+(() => {
+  const video = document.getElementById('gospelVideo');
+  const play = document.getElementById('gospelPlay');
+  const screen = document.getElementById('tvScreen');
+  const status = document.getElementById('gospelStatus');
+  const streamUrl = 'https://desktop-3gfhnv1.tailaf8d90.ts.net/gospel/index.m3u8';
+  let hls = null;
+
+  function setStatus(message) { status.textContent = message; }
+  function startVideo() {
+    setStatus('Conectando à transmissão...');
+    if (window.Hls && Hls.isSupported()) {
+      if (!hls) {
+        hls = new Hls({ liveDurationInfinity: true, enableWorker: true });
+        hls.loadSource(streamUrl);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          video.play().then(() => setStatus('Você está assistindo à TV Gospel ao vivo.'))
+            .catch(() => setStatus('Toque no vídeo para iniciar a reprodução.'));
+        });
+        hls.on(Hls.Events.ERROR, (_event, data) => {
+          if (data.fatal) {
+            setStatus('Não foi possível carregar o sinal. Verifique se a transmissão está no ar e tente novamente.');
+            hls.destroy(); hls = null;
+          }
+        });
+      } else {
+        video.play().catch(() => setStatus('Toque no vídeo para iniciar a reprodução.'));
+      }
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = streamUrl;
+      video.play().then(() => setStatus('Você está assistindo à TV Gospel ao vivo.'))
+        .catch(() => setStatus('Toque no vídeo para iniciar a reprodução.'));
+    } else {
+      setStatus('Este navegador não oferece suporte à reprodução HLS. Abra a página no Chrome, Edge ou Safari atualizado.');
+    }
+  }
+  play.addEventListener('click', startVideo);
+  video.addEventListener('playing', () => { screen.classList.add('is-playing'); setStatus('Você está assistindo à TV Gospel ao vivo.'); });
+  video.addEventListener('pause', () => screen.classList.remove('is-playing'));
+  video.addEventListener('waiting', () => setStatus('Carregando o sinal ao vivo...'));
+  video.addEventListener('error', () => setStatus('Falha ao receber o vídeo. Confira se o servidor de transmissão está ligado.'));
+})();
+</script>
 </body>
 </html>
 
