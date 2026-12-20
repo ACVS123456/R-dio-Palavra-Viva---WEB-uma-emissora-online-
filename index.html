@@ -602,6 +602,83 @@
   .tv-status { color:var(--muted); font-size:12px; margin:10px 2px 0; }
   @media(max-width:600px) { .tv-card { padding:12px; } .tv-big-play { width:58px; height:58px; } }
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.slider {
+    width: 100%;
+    max-width: 1000px;
+    height: 350px;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #111;
+}
+
+.slides {
+    display: flex;
+    height: 100%;
+    transition: transform 0.6s ease;
+}
+
+.slides img {
+    min-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 25px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.prev { left: 12px; }
+.next { right: 12px; }
+
+.indicadores {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ponto {
+    width: 11px;
+    height: 11px;
+    background: white;
+    opacity: 0.5;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.ponto.ativo {
+    opacity: 1;
+    background: #00aaff;
+}
+
+@media(max-width:600px) {
+    .slider {
+        height: 220px;
+        border-radius: 0;
+    }
+}
+
+ 
 </style>
 </head>
 <body>
@@ -640,6 +717,26 @@
     </div>
     <p class="tv-status" id="gospelStatus" role="status">Clique no botão verde para assistir à transmissão ao vivo.</p>
   </section>
+</head>
+
+<body>
+
+<div class="slider">
+
+    <div class="slides" id="slides">
+
+        <img src="imagens/foto1.jpg" alt="Imagem 1">
+        <img src="imagens/foto2.jpg" alt="Imagem 2">
+        <img src="imagens/foto3.jpg" alt="Imagem 3">
+
+    </div>
+
+    <button class="btn prev" onclick="mudar(-1)">❮</button>
+    <button class="btn next" onclick="mudar(1)">❯</button>
+
+    <div class="indicadores" id="indicadores"></div>
+
+</div>
 
 
   <!-- HERO -->
@@ -1044,7 +1141,58 @@ document.addEventListener("visibilitychange", () => {
   video.addEventListener('pause', () => screen.classList.remove('is-playing'));
   video.addEventListener('waiting', () => setStatus('Carregando o sinal ao vivo...'));
   video.addEventListener('error', () => setStatus('Falha ao receber o vídeo. Confira se o servidor de transmissão está ligado.'));
+ 
 })();
+ const slides = document.getElementById("slides");
+const imagens = slides.querySelectorAll("img");
+const indicadores = document.getElementById("indicadores");
+
+let atual = 0;
+let intervalo;
+
+imagens.forEach((img, i) => {
+    const ponto = document.createElement("span");
+    ponto.className = "ponto";
+    ponto.onclick = () => mostrar(i);
+    indicadores.appendChild(ponto);
+});
+
+const pontos = indicadores.querySelectorAll(".ponto");
+
+function mostrar(index) {
+    atual = (index + imagens.length) % imagens.length;
+
+    slides.style.transform =
+        `translateX(-${atual * 100}%)`;
+
+    pontos.forEach((p, i) => {
+        p.classList.toggle("ativo", i === atual);
+    });
+}
+
+function mudar(direcao) {
+    mostrar(atual + direcao);
+    reiniciar();
+}
+
+function iniciar() {
+    intervalo = setInterval(() => {
+        mostrar(atual + 1);
+    }, 4000);
+}
+
+function reiniciar() {
+    clearInterval(intervalo);
+    iniciar();
+}
+
+mostrar(0);
+iniciar();
+</script>
+
+</body>
+</html>
+
 </script>
 </body>
 </html>
