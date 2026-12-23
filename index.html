@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -13,26 +14,36 @@
   --green: #168c45;
   --green-dark: #087333;
   --green-glow: rgba(29,185,84,.12);
+
+  /* FUNDO EXTERNO BRANCO */
   --bg: #ffffff;
-  --surface: #ffffff;
-  --surface2: #f5f7f6;
-  --surface3: #edf1ee;
-  --border: #dce3df;
-  --text: #111111;
-  --muted: #626d67;
+
+  /* CARTÕES PRETOS */
+  --surface: #0d0d0d;
+  --surface2: #111111;
+  --surface3: #181818;
+
+  --border: #777777;
+  --text: #ffffff;
+  --muted: #c0c0c0;
   --accent: #e99a18;
 }
 
+/* CONFIGURAÇÃO GERAL */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html,
+body {
+  background: #ffffff !important;
+}
+
 body {
   font-family: 'Segoe UI', Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  color: #111111;
   min-height: 100vh;
   padding-bottom: 105px;
 }
@@ -81,11 +92,12 @@ header {
 .logo-text strong {
   font-size: 14px;
   font-weight: 700;
+  color: #111111;
 }
 
 .logo-text span {
   font-size: 10px;
-  color: var(--muted);
+  color: #626d67;
   display: block;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -124,25 +136,40 @@ header {
 
 #clock {
   font-size: 12px;
-  color: var(--muted);
+  color: #626d67;
   font-variant-numeric: tabular-nums;
 }
 
-/* CONTEÚDO */
+/* CONTEÚDO EXTERNO BRANCO */
 .main {
   max-width: 1000px;
   margin: auto;
   padding: 22px 16px;
+  background: #ffffff;
+}
+
+/* CARTÕES PRETOS */
+.tv-card,
+.hero,
+.now-playing,
+.info-card,
+.schedule-item,
+.request-form,
+.admin-card,
+.about-card,
+.tabs {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
 }
 
 /* TV */
 .tv-card {
-  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 18px;
   margin-bottom: 22px;
-  box-shadow: 0 5px 20px rgba(0,0,0,.06);
+  box-shadow: 0 5px 20px rgba(0,0,0,.12);
 }
 
 .tv-heading {
@@ -288,20 +315,23 @@ header {
 
 /* PIX */
 .pix-message {
-  background: #f0f8f2;
-  border: 1px solid #cce7d3;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 14px;
   text-align: center;
-  color: #174d2b;
+  color: var(--text);
   font-size: 13px;
   margin-bottom: 22px;
   overflow-wrap: anywhere;
 }
 
+.pix-message strong:first-child {
+  color: var(--green);
+}
+
 /* HERO */
 .hero {
-  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 30px;
@@ -310,7 +340,7 @@ header {
   gap: 24px;
   align-items: center;
   margin-bottom: 20px;
-  box-shadow: 0 5px 20px rgba(0,0,0,.04);
+  box-shadow: 0 5px 20px rgba(0,0,0,.12);
 }
 
 .hero-label {
@@ -326,6 +356,7 @@ header {
   font-size: 27px;
   line-height: 1.25;
   margin-bottom: 8px;
+  color: #ffffff;
 }
 
 .hero-subtitle {
@@ -404,7 +435,6 @@ header {
 
 /* TOCANDO */
 .now-playing {
-  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 18px;
@@ -447,6 +477,7 @@ header {
 .np-title {
   font-size: 15px;
   font-weight: 600;
+  color: #ffffff;
 }
 
 .np-sub {
@@ -489,7 +520,7 @@ header {
   font-size: 12px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #626d67;
   font-weight: 700;
   margin-bottom: 12px;
 }
@@ -502,7 +533,6 @@ header {
 }
 
 .info-card {
-  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px;
@@ -530,6 +560,7 @@ header {
 .info-card h4 {
   font-size: 13px;
   margin-bottom: 4px;
+  color: #ffffff;
 }
 
 .info-card p {
@@ -540,7 +571,6 @@ header {
 
 /* PROGRAMAÇÃO */
 .schedule-item {
-  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 14px 16px;
@@ -552,7 +582,8 @@ header {
 
 .schedule-item.active-slot {
   border-color: var(--green);
-  background: #f0f8f2;
+  background: #111111;
+  box-shadow: inset 3px 0 var(--green);
 }
 
 .schedule-time {
@@ -569,6 +600,7 @@ header {
 .schedule-info strong {
   font-size: 13px;
   display: block;
+  color: #ffffff;
 }
 
 .schedule-info span {
@@ -598,7 +630,6 @@ header {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 4px;
@@ -617,9 +648,9 @@ header {
 }
 
 .tab-btn.active {
-  background: white;
-  color: var(--green-dark);
-  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  background: var(--green);
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.3);
 }
 
 .tab-panel {
@@ -634,7 +665,6 @@ header {
 .request-form,
 .admin-card,
 .about-card {
-  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 22px;
@@ -664,9 +694,13 @@ header {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 11px 14px;
-  color: var(--text);
+  color: #ffffff;
   font-size: 13px;
   outline: none;
+}
+
+.form-group input::placeholder {
+  color: #888888;
 }
 
 .form-group input:focus {
@@ -692,12 +726,12 @@ header {
 .about-card {
   line-height: 1.75;
   font-size: 14px;
-  color: #333333;
+  color: #ffffff;
 }
 
 .about-card h3 {
   font-size: 16px;
-  color: var(--text);
+  color: #ffffff;
   margin-bottom: 10px;
 }
 
@@ -734,6 +768,7 @@ header {
 .request-name {
   font-size: 13px;
   font-weight: 700;
+  color: #ffffff;
 }
 
 .request-song {
@@ -789,6 +824,7 @@ header {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 220px;
+  color: #111111;
 }
 
 .player-info .player-status {
@@ -821,7 +857,7 @@ header {
 }
 
 .vol-icon {
-  color: var(--muted);
+  color: #626d67;
   font-size: 13px;
 }
 
@@ -834,7 +870,7 @@ header {
 .admin-link {
   background: white;
   border: 1px solid var(--border);
-  color: var(--muted);
+  color: #626d67;
   font-size: 12px;
   padding: 7px 10px;
   border-radius: 8px;
