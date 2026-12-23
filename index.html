@@ -8,7 +8,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-
+<link rel="preconnect" href="https://desktop-3gfhnv1.tailaf8d90.ts.net" crossorigin>
 <style>
 :root {
   --green: #168c45;
@@ -1301,11 +1301,16 @@ header {
 </div>
 
 <!-- ÁUDIO: UM ÚNICO PLAYER -->
-<audio id="audio" preload="none">
-  <source src="https://desktop-3gfhnv1.tailaf8d90.ts.net/stream" type="audio/mpeg">
+<!-- ÁUDIO: UM ÚNICO PLAYER -->
+<audio id="audio" preload="none" playsinline
+  src="https://desktop-3gfhnv1.tailaf8d90.ts.net/stream">
 </audio>
 
 <script>
+/* =================================
+   PLAYER DE ÁUDIO
+================================= */
+
 /* =================================
    PLAYER DE ÁUDIO
 ================================= */
@@ -1314,6 +1319,7 @@ const audio = document.getElementById('audio');
 const playIcon = document.getElementById('playIcon');
 const vol = document.getElementById('vol');
 const speaker = document.getElementById('speaker');
+const playerStatus = document.getElementById('playerStatus');
 
 let playing = false;
 
@@ -1324,15 +1330,17 @@ vol.addEventListener('input', () => {
 });
 
 async function togglePlay() {
-
-  if (!playing) {
+  if (audio.paused) {
+    playerStatus.textContent = 'Conectando à rádio...';
+    playIcon.className = 'fas fa-spinner fa-spin';
 
     try {
       await audio.play();
     } catch (erro) {
-      alert('Não foi possível iniciar a rádio. Verifique sua conexão e tente novamente.');
+      playing = false;
+      playIcon.className = 'fas fa-play';
+      playerStatus.textContent = 'Não foi possível conectar. Tente novamente.';
     }
-
   } else {
     audio.pause();
   }
@@ -1340,24 +1348,31 @@ async function togglePlay() {
 
 audio.addEventListener('playing', () => {
   playing = true;
-
   playIcon.className = 'fas fa-pause';
-  document.getElementById('playerStatus').textContent = 'Ao Vivo · Transmitindo';
+  playerStatus.textContent = 'Ao Vivo · Transmitindo';
   document.getElementById('liveBadge').style.display = 'flex';
   document.getElementById('npTitle').textContent = 'Transmissão ao vivo';
-  document.getElementById('npSub').textContent = 'Rádio Palavra Inspirando Vida - WEB · Gospel 24h';
+  document.getElementById('npSub').textContent =
+    'Rádio Palavra Inspirando Vida - WEB · Gospel 24h';
   document.getElementById('waveform').classList.remove('paused');
   document.getElementById('spinRing').style.animationPlayState = 'running';
   speaker.classList.add('vibrating');
 });
 
+audio.addEventListener('waiting', () => {
+  playerStatus.textContent = 'Carregando transmissão...';
+});
+
+audio.addEventListener('stalled', () => {
+  playerStatus.textContent = 'Aguardando sinal da rádio...';
+});
+
 audio.addEventListener('pause', () => {
   playing = false;
-
   playIcon.className = 'fas fa-play';
-  document.getElementById('playerStatus').textContent = 'Offline · Clique para ouvir';
+  playerStatus.textContent = 'Pausado · Clique para ouvir';
   document.getElementById('liveBadge').style.display = 'none';
-  document.getElementById('npTitle').textContent = 'Aguardando transmissão...';
+  document.getElementById('npTitle').textContent = 'Rádio pausada';
   document.getElementById('npSub').textContent = 'Clique em Play para ouvir';
   document.getElementById('waveform').classList.add('paused');
   document.getElementById('spinRing').style.animationPlayState = 'paused';
@@ -1367,7 +1382,7 @@ audio.addEventListener('pause', () => {
 audio.addEventListener('error', () => {
   playing = false;
   playIcon.className = 'fas fa-play';
-  document.getElementById('playerStatus').textContent = 'Falha na transmissão';
+  playerStatus.textContent = 'Falha na transmissão. Tente novamente.';
 });
 
 /* =================================
