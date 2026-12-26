@@ -16,9 +16,9 @@ body{padding-bottom:88px;}
 .nav-item{min-height:59px;border:0;border-radius:19px;background:#101010;color:#fff;font-size:clamp(13px,1.4vw,19px);font-weight:700;display:flex;align-items:center;justify-content:center;gap:13px;cursor:pointer}.nav-item i{font-size:21px}.nav-item:hover,.nav-item.selected{background:#087b39}
 .main{width:100%;max-width:1540px;margin:0 auto;padding:0 clamp(12px,1.2vw,20px) 30px;background:#fff}
 .hero-banner{height:clamp(220px,18.2vw,280px);min-height:220px;margin:0 0 17px;border-radius:15px;overflow:hidden;position:relative;isolation:isolate;display:flex;align-items:center;background:#08182b}
-.banner-art{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,rgba(3,9,20,.02) 0%,rgba(3,9,20,.28) 28%,rgba(3,9,20,.65) 48%,rgba(3,9,20,.03) 100%),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=2000&auto=format&fit=crop');background-position:center 53%;background-size:cover;filter:saturate(1.12)}
-.hero-banner:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(2,9,24,.1),rgba(2,9,24,.25) 30%,rgba(2,9,24,.55) 55%,rgba(2,9,24,.05))}
-.banner-message{margin-left:27%;width:59%;text-align:center;color:#fff;text-shadow:0 3px 8px #111}.banner-message h1{font-size:clamp(35px,5vw,76px);line-height:.98;font-weight:900;letter-spacing:-1.5px;color:#fff;margin:0}.banner-message h1 span{display:block;color:#f5c51f;font-family:"Brush Script MT", "Segoe Script", cursive;font-size:1.22em;font-style:italic;font-weight:700;letter-spacing:-2px}.banner-message p{font-size:clamp(14px,1.7vw,23px);font-weight:700;margin-top:13px;color:#fff}.banner-cross{position:absolute;right:8%;bottom:11%;font-size:clamp(70px,9vw,130px);color:#e7a53a;opacity:.96;text-shadow:0 0 20px #ffbd50,0 3px 5px #321}.hero-banner{background-image:linear-gradient(90deg,rgba(3,9,20,.06),rgba(3,9,20,.22) 35%,rgba(3,9,20,.56) 58%,rgba(3,9,20,.03)),radial-gradient(ellipse at 85% 50%,rgba(255,161,46,.45),transparent 34%)}
+.banner-art{position:absolute;inset:0;z-index:0;background:#08182b;overflow:hidden}
+.hero-banner:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(2,9,24,.18),rgba(2,9,24,.38) 30%,rgba(2,9,24,.68) 55%,rgba(2,9,24,.2))}
+.banner-message{margin-left:27%;width:59%;text-align:center;color:#fff;text-shadow:0 3px 8px #111}.banner-message h1{font-size:clamp(35px,5vw,76px);line-height:.98;font-weight:900;letter-spacing:-1.5px;color:#fff;margin:0}.banner-message h1 span{display:block;color:#f5c51f;font-family:"Brush Script MT", "Segoe Script", cursive;font-size:1.22em;font-style:italic;font-weight:700;letter-spacing:-2px}.banner-message p{font-size:clamp(14px,1.7vw,23px);font-weight:700;margin-top:13px;color:#fff}.banner-cross{position:absolute;right:8%;bottom:11%;font-size:clamp(70px,9vw,130px);color:#e7a53a;opacity:.96;text-shadow:0 0 20px #ffbd50,0 3px 5px #321}.hero-banner{background:#08182b}
 .gospel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}.gospel-card{height:clamp(135px,11.6vw,180px);min-height:125px;position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:14px;padding:0;background:#111;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2);color:white}.gospel-card:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--photo);background-position:center;background-size:cover;transition:transform .35s}.gospel-card:hover:before{transform:scale(1.06)}.gospel-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.03) 75%)}.gospel-card strong{position:absolute;bottom:10px;left:5px;right:5px;text-align:center;font-size:clamp(14px,1.45vw,21px);font-weight:900;color:#fff;text-shadow:0 2px 5px #000}.round-play{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:62px;height:62px;border:4px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.15);font-size:23px;text-shadow:0 2px 4px #000}
 .pix-ribbon{min-height:51px;border-radius:13px;background:#101010;color:#fff;display:flex;justify-content:center;align-items:center;gap:17px;padding:9px 14px;margin:0 0 20px;font-size:clamp(13px,1.5vw,20px);font-weight:700;text-align:center}.pix-heart{font-size:27px;color:#00d65b}.pix-ribbon strong{color:#f5ca28}.pix-ribbon a{color:#f5ca28;text-decoration:none}.pix-divider{height:25px;width:2px;background:#ddd;display:inline-block}
 /* Mantém os elementos usados pelo JavaScript sem duplicar o banner principal. */.legacy-hero{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;pointer-events:none!important}
@@ -71,35 +71,14 @@ body{padding-bottom:88px;}
 .stop-btn:hover{background:#555!important}
 @media(max-width:650px){.stop-btn{width:42px;height:42px;flex-basis:42px}}
 
-   .hero-banner {
-    position: relative;
-    overflow: hidden;
-}
-
-.banner-art {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-}
-
-.banner-slide {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    transition: opacity 1.5s ease-in-out;
-}
-
-.banner-slide.active {
-    opacity: 1;
-}
-
-.banner-message,
-.banner-cross {
-    position: relative;
-    z-index: 2;
-}
+/* BANNER ROTATIVO: imagens de tecnologia e transmissão */
+.hero-banner{position:relative;overflow:hidden;isolation:isolate;background:#08182b}
+.banner-art{position:absolute;inset:0;z-index:0;overflow:hidden;background:#08182b}
+.banner-slide{position:absolute;inset:0;opacity:0;background-size:cover;background-position:center;background-repeat:no-repeat;transition:opacity 1.5s ease-in-out}
+.banner-slide.active{opacity:1}
+.banner-message,.banner-cross{position:relative;z-index:2}
+.banner-cross{position:absolute;z-index:2}
+@media(prefers-reduced-motion:reduce){.banner-slide{transition:none}}
 
 </style> </head>  <body>  <!-- CABEÇALHO --> <header class="site-header">
   <a class="brand" href="#inicio" aria-label="Rádio Palavra Inspirando Vida - início">
@@ -124,10 +103,10 @@ body{padding-bottom:88px;}
 <section class="hero-banner" aria-label="A Palavra que Transforma Vidas">
 
   <div class="banner-art">
-    <div class="banner-slide active" style="background-image:url('imagens/banner1.jpg')"></div>
-    <div class="banner-slide" style="background-image:url('imagens/banner2.jpg')"></div>
-    <div class="banner-slide" style="background-image:url('imagens/banner3.jpg')"></div>
-    <div class="banner-slide" style="background-image:url('imagens/banner4.jpg')"></div>
+    <div class="banner-slide active" role="img" aria-label="Sala de servidores e infraestrutura de transmissão" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=2000&auto=format&fit=crop')"></div>
+    <div class="banner-slide" role="img" aria-label="Placas e componentes eletrônicos de tecnologia" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=2000&auto=format&fit=crop')"></div>
+    <div class="banner-slide" role="img" aria-label="Estação de trabalho e monitoramento digital" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=2000&auto=format&fit=crop')"></div>
+    <div class="banner-slide" role="img" aria-label="Estúdio profissional de áudio e transmissão" style="background-image:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=2000&auto=format&fit=crop')"></div>
   </div>
 
   <div class="banner-message">
@@ -142,10 +121,10 @@ body{padding-bottom:88px;}
 </section>
 
 <section class="gospel-grid" aria-label="Programas e conteúdos gospel">
-  <button class="gospel-card" style="--photo:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=900&auto=format&fit=crop')" onclick="togglePlay()"><span class="round-play"><i class="fas fa-play"></i></span><strong>Louvor que Edifica</strong></button>
+  <button class="gospel-card" style="--photo:url('https://images.unsplash.com/photo-1501612780327-45045538702b?w=900&auto=format&fit=crop')" onclick="togglePlay()"><span class="round-play"><i class="fas fa-play"></i></span><strong>Louvor que Edifica</strong></button>
   <button class="gospel-card" style="--photo:url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=900&auto=format&fit=crop')" onclick="switchTab('about',document.querySelectorAll('.tabs .tab-btn')[2]);document.getElementById('about').scrollIntoView({behavior:'smooth'})"><span class="round-play"><i class="fas fa-play"></i></span><strong>Mensagens de Fé</strong></button>
   <button class="gospel-card" style="--photo:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900&auto=format&fit=crop')" onclick="switchTab('about',document.querySelectorAll('.tabs .tab-btn')[2]);document.getElementById('about').scrollIntoView({behavior:'smooth'})"><span class="round-play"><i class="fas fa-play"></i></span><strong>Paz e Esperança</strong></button>
-  <button class="gospel-card" style="--photo:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&auto=format&fit=crop')" onclick="switchTab('request',document.querySelectorAll('.tabs .tab-btn')[1]);document.getElementById('request').scrollIntoView({behavior:'smooth'})"><span class="round-play"><i class="fas fa-play"></i></span><strong>Oração que Fortalece</strong></button>
+  <button class="gospel-card" style="--photo:url('https://images.unsplash.com/photo-1501612780327-45045538702b?w=900&auto=format&fit=crop')" onclick="switchTab('request',document.querySelectorAll('.tabs .tab-btn')[1]);document.getElementById('request').scrollIntoView({behavior:'smooth'})"><span class="round-play"><i class="fas fa-play"></i></span><strong>Oração que Fortalece</strong></button>
   <button class="gospel-card" style="--photo:url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=900&auto=format&fit=crop')" onclick="document.getElementById('tvScreen').scrollIntoView({behavior:'smooth'})"><span class="round-play"><i class="fas fa-play"></i></span><strong>Cristo Vive</strong></button>
   <button class="gospel-card" style="--photo:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=900&auto=format&fit=crop')" onclick="togglePlay()"><span class="round-play"><i class="fas fa-play"></i></span><strong>Música Gospel 24h</strong></button>
   <button class="gospel-card" style="--photo:url('https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=900&auto=format&fit=crop')" onclick="switchTab('about',document.querySelectorAll('.tabs .tab-btn')[2]);document.getElementById('about').scrollIntoView({behavior:'smooth'})"><span class="round-play"><i class="fas fa-play"></i></span><strong>Deus é Amor</strong></button>
@@ -320,20 +299,22 @@ if (slides) {
 }
 
 /* =================================    MANTER TELA LIGADA ================================= */  let wakeLock = null;  async function manterTelaLigada() {    if (!('wakeLock' in navigator)) return;    try {     wakeLock = await navigator.wakeLock.request('screen');   } catch (erro) {     console.log('Wake Lock não disponível:', erro);   } }  manterTelaLigada();  document.addEventListener('visibilitychange', () => {    if (document.visibilityState === 'visible') {     manterTelaLigada();   }  }); </script>   <script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const slides = document.querySelectorAll(".banner-slide");
-    let atual = 0;
-
-    setInterval(function () {
-
-        slides[atual].classList.remove("active");
-
-        atual = (atual + 1) % slides.length;
-
-        slides[atual].classList.add("active");
-
+/* Alternância automática do banner: isolada para não conflitar com o slider da página. */
+(function iniciarBannerRotativo(){
+  function iniciar(){
+    const bannerSlides = document.querySelectorAll('.hero-banner .banner-slide');
+    if (bannerSlides.length < 2) return;
+    let bannerAtual = 0;
+    window.setInterval(function(){
+      bannerSlides[bannerAtual].classList.remove('active');
+      bannerAtual = (bannerAtual + 1) % bannerSlides.length;
+      bannerSlides[bannerAtual].classList.add('active');
     }, 5000);
-
-});
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciar, { once: true });
+  } else {
+    iniciar();
+  }
+})();
 </script> </body> </html>
